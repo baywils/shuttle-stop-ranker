@@ -76,7 +76,7 @@ def merge_sort(stops, steps):
                 "Compare " + left[i][0] + " (" + str(left[i][1]) + ") with " +
                 right[j][0] + " (" + str(right[j][1]) + ").")
 
-        # I take the busier stop first, and if the counts tie, I take the left stop first (this is arbitrary, but it makes the steps easier to follow!)
+        # I take the busier stop first, and if the counts tie, I take the left stop first. This keeps equal stops in their original order (stable)!
         if left[i][1] >= right[j][1]:
             chosen = left[i]
             if left[i][1] == right[j][1]:
@@ -122,7 +122,7 @@ def bars(stops, colour, max_count, first_yellow=False, last_green=False,
             symbol = "🟩"
         if all_green:
             symbol = "🟩"
-        # I chose to scale the length of the bar (max 8 symbols) so the user can see the relative crowd counts with a quick look (I'm a visual learner!)
+        # I chose to scale the length of the bar (1-9 symbols) so the user can see the relative crowd counts with a quick look (I'm a visual learner!)
         length = 1+ int(8 * stops [i][1] / max_count)
         result += symbol *length + "  " + stops[i][0] + " (" + str(stops[i][1]) + ")\n"
     return result
@@ -144,7 +144,8 @@ def show_step(steps, position):
                                           first_yellow=comparing) + "\n"
         result += "RIGHT GROUP\n" + bars(step["right"], "🟦", max_count,
                                            first_yellow=comparing) + "\n"
-    # This highlights the newest stop added to the merged group in yellow or green, depending on if it's the last stop or not
+    # I changed the heading for this last step, so "FINAL RANKING" is displayed instead of "MERGED SO FAR" when the sorting is done
+    # Merged stops are white, except the stop just placed (green) on a "place" step, and every stop is green on the final "done" step, so the user can see which stops were placed last and which stops are in their final ranking
     title = "FINAL RANKING\n" if step["action"] == "done" else "MERGED SO FAR\n"
     result += title + bars(step["merged"], "⬜", max_count,
                            last_green=step["action"] == "place",

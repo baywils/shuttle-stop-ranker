@@ -19,8 +19,15 @@ Merge Sort doesn't need the data pre-sorted. Each non-blank line uses the format
 - Final ranking below: shows the stop order and extra shuttle priority stop, which can still be seen unchanged while the user moves through the steps
 
 
-## Demo video/gif/screenshot of test
+## Demo
+[Example of the app showing a Merge Sort step](shuttle_stop_demo.png)
+
 How to use it:
+1. Enter one stop per line as `name, crowd count` (ex. "Goodes Hall, 35"), or use the sample stops already in the textbox
+2. Click the Sort Stops button to begin the Merge Sort! The app checks the input first. If it finds an error, it displays a message instead of sorting.
+3. Click the Next Steps and Previous Step** to follow the splits, comparisons, and placements.
+
+The final ranking and extra shuttle priority appear below the sorting steps.
 1. Type one stop per line as "name, crowd count" (ex. "Goodes Hall, 35") or click  ________
 2. Click ________
 The final ranking, and a shuttle recommendation appear below
@@ -44,7 +51,11 @@ The final ranking, and a shuttle recommendation appear below
 Merge sort repeats the same splitting and merging process for each group, dividing a group of stops into two smaller groups. During each merge, it repeatedly compares the first remaining stop in each group and places the stop with the higher crowd count next. Note that it doesn't "swap" stops in place. If the counts are equal, it places the stop from the left group next first to keep their original order.
 
 ### Abstraction
-In addition to practically choosing where to send an extra shuttle, my intention with this app was to make Merge Sort easier for users to understand. For clarity, I represent each stop using only its name and crowd count, since crowd size determines where an extra shuttle is needed. I'm a visual learner, so I chose simple bars to represent each stop's crowd size, with a longer bar meaning more people. Using colours means users don't have to read the code to see which groups are being split or merged (blue), which two stops are being compared (yellow), and which stop was just placed (green). A caption in English clearly explains each step. I leave out locations and driving routes since this app ranks stops rather than planning out the shuttle's path. I also left out more complicated internal details (like the recursion stack, index calculations, and the temporay copies of each half), as I believe they could confuse a beginner and don't help explain the ranking.
+In addition to practically choosing where to send an extra shuttle, my intention with this app was to make Merge Sort easier for users to understand.
+- For clarity, I represent each stop using only its name and crowd count, since crowd size determines where an extra shuttle is needed.
+- I'm a visual learner, so I chose simple bars to represent each stop's crowd size, with a longer bar meaning more people. Using colours means users don't have to read the code to see which groups are being split or merged (blue), which two stops are being compared (yellow), and which stop was just placed (green).
+- A caption in English clearly explains each step. I leave out locations and driving routes since this app ranks stops rather than planning out the shuttle's path.
+- I also left out more complicated internal details (like the recursion stack, index calculations, and the temporay copies of each half), as I believe they could confuse a beginner and don't help explain the ranking.
 
 ### Algorithm Design
 - Input: The user enters one name, crowd count pair per line in the Gradio textbox (pre-filled with sample stops) and clicks Sort Stops to start. read_stops checks the text and turns valid entries into (stop_name, crowd_count) tuples with non-negative whole number counts. If the entry is invalid, it returns an error message.
@@ -52,6 +63,40 @@ In addition to practically choosing where to send an extra shuttle, my intention
 - Output: show_step formats each saved step with a caption and colour-coded bars (blue, yellow, green, and grey/white), scaled proportionally to crowd count, for the current groups and merged progress. The user-friendly "Previous" and "Next" buttons help users move between each of the steps. Finally, ranking_text displays the final ordered ranking and where the extra shuttle should be sent.
 
 ### Flowchart
+
+'''mermaid
+flowchart TD
+    A["Start: User enters stops in Gradio textbox & clicks Sort Stops"] --> B["read_stops checks each line & builds (name, count) list"]
+    B --> C{"Input valid? (1 comma/line, non-blank name, whole count >= 0, no duplicates, 1-15 stops)"}
+    C -- "No" --> D["Show error, clear previous ranking & saved steps, and stop"]
+    C -- "Yes" --> E["Create empty steps list & call merge_sort"]
+    E --> F{"Group size <= 1? (Small enough to stop splitting)"}
+    F -- "Yes (1 stop; 0 guarded safely)" --> G["Already sorted: return a copy of the group"]
+    F -- "No (2+ stops)" --> H["Split into left & right halves, record split, & recursively sort both halves"]
+    H --> I["Merge sorted halves while both non-empty: compare next stops, pick higher count (left on tie), place in merged, & record compare & place"]
+    I --> J["Finish merge: place remaining stops from non-empty half & return merged group"]
+    G --> I
+    J --> K{"Top-level merge_sort finished?"}
+    K -- "No" --> J
+    K -- "Yes" --> L["start_sort adds final 'done' step; ranking_text builds final ranking & priority"]
+    L --> M["User clicks Next Step or Previous Step (clamped at first & last steps; 1 stop has only 'done' step)"]
+    M --> N["Last step shows finished ranking in green; flow ends"]
+'''
+
+* Mermaid flow chart generated using the help of Gemini, as in my citation link. Here is the flow that I wrote out, which I then pasted to create that mermaid format:
+
+1. Start: The user enters stops in the Gradio textbox and clicks Sort Stops.
+2. Read and check input: read_stops checks each line and turns valid stops into a list of (name, count) tuples.
+3. Is the input valid? (One comma per line, a non-blank name, a whole number count of 0 or more, no duplicate names, and 1-15 stops)
+No  —>  Show the error, clear any previous ranking and saved steps, and stop.
+Yes —> Create an empty list to record the sorting steps and then call merge_sort.
+4. Is this group small enough to stop splitting?
+   Yes -> (the group has only one stop) —> It's already sorted, so return a copy of it. (Only one-stop groups happen in my app, because read_stops rejects empty input and splitting never makes an empty half. The check also covers an empty group, to be safe.)
+   No —> (the group has two or more stops)—>  Split it into a left half and a right half, record the split, and call merge_sort on each half. Merging starts only once both halves come back sorted.
+5. Merge the sorted halves: While both halves still have stops, compare their next stops. Take the one with the higher crowd count (or the left one if they tie), place it in the merged group, and record the comparison and placement. Repeat until one half is empty.
+6. Finish the merge: Place any remaining stops from the other half and return the merged group. This happens for each smaller group until the full list is ranked.
+7. Show the result: start_sort adds a final “done” step and ranking_text builds the final ranking and names the busiest stop (or the tied stops).
+8. Move through the steps: The user clicks Next Step or Previous Step to move through the saved steps. The buttons stop at the first and last steps, and the last step shows the finished ranking in green. (With a single stop there is only the "done" step.) Then the flow ends.
 
 ## Steps to Run
 
