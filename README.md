@@ -20,17 +20,18 @@ Merge Sort doesn't need the data pre-sorted. Each non-blank line uses the format
 
 
 ## Demo
-[Example of the app showing a Merge Sort step](shuttle_stop_demo.png)
+![Initial Merge Sort step](<Figure 1_Initial Demo Screenshot.png>)
+
+*Figure 1. The first recorded step splits the sample shuttle stops into left and right groups.*
 
 How to use it:
 1. Enter one stop per line as `name, crowd count` (ex. "Goodes Hall, 35"), or use the sample stops already in the textbox
-2. Click the Sort Stops button to begin the Merge Sort! The app checks the input first. If it finds an error, it displays a message instead of sorting.
-3. Click the Next Steps and Previous Step** to follow the splits, comparisons, and placements.
+2. Click the Sort Stops button to begin the Merge Sort! The app checks the input first. If it finds an error, it'll display an explanatory error message for you instead of sorting
+3. Read the step number and caption to see what is happening. The colour legend explains the bars
+4. Click the Next Step button to follow the splits, comparisons, and placements (go forward). Click the Previous Step button to revisit a step (go back)
+5. On the last step, all bars are green and show the completed ranking. The final ranking and extra shuttle priority are also visible below the buttons throughout the walkthrough
 
-The final ranking and extra shuttle priority appear below the sorting steps.
-1. Type one stop per line as "name, crowd count" (ex. "Goodes Hall, 35") or click  ________
-2. Click ________
-The final ranking, and a shuttle recommendation appear below
+
 
 ## Problem Breakdown & Computational Thinking
 
@@ -99,10 +100,22 @@ Yes —> Create an empty list to record the sorting steps and then call merge_so
 8. Move through the steps: The user clicks Next Step or Previous Step to move through the saved steps. The buttons stop at the first and last steps, and the last step shows the finished ranking in green. (With a single stop there is only the "done" step.) Then the flow ends.
 
 ## Steps to Run
+Steps to Run
+Online: Open the Render link in the next section. Enter stops, click Sort Stops, and use Next Step and Previous Step to view the simulation.
+
+On your computer:
+1. Download this GitHub repository as a ZIP file and unzip it.
+2. Open the project folder in VS Code. It should contain app.py and requirements.txt.
+3. Open Terminal → New Terminal in VS Code.
+4. Run python3 -m pip install -r requirements.txt to install Gradio.
+5. Run python3 app.py.
+6. Open the local address shown in the terminal, usually http://127.0.0.1:7860.
 
 ## Render Link
+https://shuttle-stop-ranker.onrender.com
 
 ## Testing & Verification
-
+*See bottom note
 ## Author & AI Acknowledgment
-- Also for my AI use, please explain that I wrote the code in the VS Studio platform. There is an AI chat available on the side, but I specifically chose not to ask it to write code for me. For code related clarifications, I asked Gemini, as cited, as I found I could be more clear with the limits of how much help I wanted. Importantly as I was writing the code, it became much more complicated than I originally thought, and as I was writing it in VS Code, it would autofill what the next step could be based on my logic. This was very helpful for structuring, and honestly inspired me to use more complex pieces of code with the suggestions. note, when writing some code, especially comments, VS would autofill answers, however I believe these are built off of my logic and ok to accept, and this use is different rather than simply generating code from a prompt.
+
+Please find my AI citations in this link, along with my video/screenshots for testing my code, since they weren't displaying well in README: https://docs.google.com/document/d/1h9F7infTSd9sqZWZxneRDjGgM1h4fOY9473WK-xuhzE/edit?usp=sharing
